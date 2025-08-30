@@ -4,35 +4,88 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
-import net.minecraft.client.toast.SystemToast;
+import net.minecraft.client.gui.widget.TextFieldWidget;
+import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.text.Text;
 
 public class CommandMenuScreen extends Screen {
+    // TODO: private list of commands not set so we can preserve the order? or yes set and have an order property? *thinking*
+    private final Command townSpawn;
+    private final Command warpYggdrisil;
+
+    // yggdrasil
+    // town
+    // nation
+    // outpost
     public CommandMenuScreen(Text title) {
         super(title);
+        townSpawn = new Command("Warp to my home town", "t spawn");
+        warpYggdrisil = new Command("Warp Yggdrisil", "warp yggdrasil");
     }
 
     @Override
     protected void init() {
-        ButtonWidget helloWorldWidget = ButtonWidget.builder(Text.of("Hello World"), (btn) -> {
-            // When the button is clicked, we can display a toast to the screen.
-            this.client.getToastManager().add(
-                    SystemToast.create(this.client, SystemToast.Type.NARRATOR_TOGGLE, Text.of("Hello World!"), Text.of("This is a toast."))
-            );
-        }).dimensions(40, 40, 120, 20).build();
-        // x, y, width, height
-        // It's recommended to use the fixed height of 20 to prevent rendering issues with the button
-        // textures.
 
-        // Register the helloWorld widget.
-        this.addDrawableChild(helloWorldWidget);
+        // The TextRenderer instance
+        // x position (left middle left)
+        // y position
+        // width
+        // height
+        // Widget's message text
+        TextFieldWidget addText = new TextFieldWithHint(
+                this.textRenderer, // The TextRenderer instance
+                this.width / 32, // x position (left middle left)
+                this.height - 40, // y position
+                150, // width
+                20, // height
+                "Enter button text here" // Widget's hint text
+        );
 
-        ButtonWidget commandWidget = ButtonWidget.builder(Text.of("Set Midnight"), (btn) -> {
+        // Configure the text field
+        addText.setMaxLength(128);
+        addText.setText(""); // Start with an empty string
+
+        // Add the widget to the list of drawable and tickable children
+        this.addDrawableChild(addText);
+
+        // The TextRenderer instance
+        // x position (center)
+        // y position
+        // width
+        // height
+        // Widget's message text
+        TextFieldWidget addCommand = new TextFieldWithHint(
+                this.textRenderer, // The TextRenderer instance
+                this.width / 3, // x position (center)
+                this.height - 40, // y position
+                150, // width
+                20, // height
+                "Enter the command here (without the slash)" // Widget's hint text
+        );
+
+        // Configure the text field
+        addCommand.setMaxLength(128);
+        addCommand.setText(""); // Start with an empty string
+
+        // Add the widget to the list of drawable and tickable children
+        this.addDrawableChild(addCommand);
+
+        ButtonWidget yggdrasilWidget = ButtonWidget.builder(Text.of(warpYggdrisil.getButtonText()), (btn) -> {
             // When the button is clicked, we can execute a command in game
-            MinecraftClient.getInstance().player.networkHandler.sendChatCommand("time set midnight");;
+            ClientPlayerEntity player = MinecraftClient.getInstance().player;
+            if(player == null) return;
+            player.networkHandler.sendChatCommand(warpYggdrisil.getCommand());
         }).dimensions(170, 40, 120, 20).build();
 
-        this.addDrawableChild(commandWidget);
+        ButtonWidget townSpawnWidget = ButtonWidget.builder(Text.of(townSpawn.getButtonText()), (btn) -> {
+            // When the button is clicked, we can execute a command in game
+            ClientPlayerEntity player = MinecraftClient.getInstance().player;
+            if(player == null) return;
+            player.networkHandler.sendChatCommand(townSpawn.getCommand());
+        }).dimensions(170, 40, 120, 20).build();
+
+        this.addDrawableChild(townSpawnWidget);
+        this.addDrawableChild(yggdrasilWidget);
 
     }
 
