@@ -9,11 +9,17 @@ import net.minecraft.client.util.InputUtil;
 import net.minecraft.text.Text;
 import org.lwjgl.glfw.GLFW;
 
+import static tubs.commandmenu.Constants.MY_LOGGER;
+
 public class CommandMenuClient implements ClientModInitializer {
     public static KeyBinding openMenuKey;
 
     @Override
     public void onInitializeClient() {
+        MY_LOGGER.info("Hello from Tubs Command Menu Mod!");
+        // Load command list at startup
+        CommandList.load();
+
         openMenuKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.overlaymod.show_menu", // Translation key
                 InputUtil.Type.KEYSYM,
