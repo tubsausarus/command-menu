@@ -71,10 +71,40 @@ public class CommandList {
             MY_LOGGER.error(e.getLocalizedMessage());
         }
     }
-    
-    public static void addCommand(Command newCommand){
-        CommandList.add(newCommand);
+
+    public static ArrayList<Command> getCommandList() {
+        return CommandList;
+    }
+
+    public static void addCommand(String buttonText, String commandText){
+        // Don't creat Command with missing pieces
+        if(buttonText.isEmpty() || commandText.isEmpty()){
+            return;
+        }
+         String safeCommandText = commandText;
+        // prevents users from saving a bad command
+        if(safeCommandText.charAt(0) == '/'){
+            safeCommandText = commandText.substring(1);
+        }
+
+
+        CommandList.add(new Command(buttonText,safeCommandText));
         save();
+        load();
+    }
+
+    public static void removeCommand(String buttonText, String commandText){
+        MY_LOGGER.info("Attempting to remove button with text: {} and command: {}", buttonText, commandText);
+        //There is probably a better way to do this XD
+        for (int i =0; i<CommandList.size(); i++) {
+            Command currentCommand = CommandList.get(i);
+            if(currentCommand.getButtonText().equals(buttonText) && currentCommand.getCommand().equals(commandText)){
+                CommandList.remove(i);
+                break;
+            }
+        }
+        save();
+        load();
     }
 
 }
