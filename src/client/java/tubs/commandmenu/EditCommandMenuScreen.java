@@ -12,9 +12,6 @@ import java.util.ArrayList;
 import static tubs.commandmenu.Constants.*;
 
 public class EditCommandMenuScreen extends Screen {
-
-
-
     public EditCommandMenuScreen(Text title) {
         super(title);
     }

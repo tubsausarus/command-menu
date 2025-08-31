@@ -28,6 +28,13 @@ public class CommandMenuScreen extends Screen {
                     new EditCommandMenuScreen(Text.empty())
             );
         }).dimensions(BUTTON_LEFT_X + (BUTTONS_PER_ROW-1) * (COMMAND_BUTTON_WIDTH + WIDGET_SPACING), TITLE_Y -10, COMMAND_BUTTON_WIDTH, WIDGET_HEIGHT).build());
+        //create the edit 2.0 button
+        this.addDrawableChild(ButtonWidget.builder(Text.of("Edit Commands 2.0"), (btn) -> {
+            MY_LOGGER.info("Launching the Edit 2.0 Screen");
+            MinecraftClient.getInstance().setScreen(
+                    new ScrollableEditCommandMenuScreen()
+            );
+        }).dimensions(BUTTON_LEFT_X + (BUTTONS_PER_ROW-2) * (COMMAND_BUTTON_WIDTH + WIDGET_SPACING), TITLE_Y -10, COMMAND_BUTTON_WIDTH, WIDGET_HEIGHT).build());
 
         // create a button for each command
         for (int i =0; i<listOfCommands.size(); i++) {
