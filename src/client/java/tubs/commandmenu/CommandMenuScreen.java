@@ -40,6 +40,8 @@ public class CommandMenuScreen extends Screen {
                 ClientPlayerEntity player = MinecraftClient.getInstance().player;
                 if (player == null) return;
                 player.networkHandler.sendChatCommand(currentCommand.getCommand());
+                assert this.client != null;
+                this.client.setScreen(null);
             }).dimensions(buttonX, buttonY, COMMAND_BUTTON_WIDTH, WIDGET_HEIGHT).build());
         }
     }
